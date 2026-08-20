@@ -157,6 +157,12 @@ ENV/
 env.bak/
 venv.bak/
 
+# Local application data
+data/*
+!data/.gitkeep
+*.sqlite3
+*.sqlite3-*
+
 # Spyder project settings
 .spyderproject
 .spyproject

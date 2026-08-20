@@ -9,6 +9,10 @@ class InvalidUploadError(ApplicationError):
     """The uploaded document is unsupported, unsafe, or unreadable."""
 
 
+class ConsentRequiredError(ApplicationError):
+    """The user has not granted consent for resume processing."""
+
+
 class AuthorizationError(ApplicationError):
     """The current actor cannot access the requested resource."""
 

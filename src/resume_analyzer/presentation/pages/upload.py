@@ -7,6 +7,7 @@ import streamlit as st
 from resume_analyzer.application.errors import ApplicationError
 from resume_analyzer.application.services.resume_analysis import ResumeAnalysisService
 from resume_analyzer.infrastructure.ai.schemas import ResumeAnalysis
+from resume_analyzer.presentation.session import clear_analysis, get_analysis, store_analysis
 
 logger = logging.getLogger(__name__)
 
@@ -107,6 +108,7 @@ def render_upload_page(service: ResumeAnalysisService | None) -> None:
             )
 
     if submitted:
+        clear_analysis()
         if not consent:
             st.warning("Please provide consent before submitting your resume.")
         elif service is None:
@@ -114,8 +116,8 @@ def render_upload_page(service: ResumeAnalysisService | None) -> None:
         else:
             try:
                 with st.status("Analyzing resume...", expanded=False) as status:
-                    analysis = service.analyze_text(resume_text)
-                    st.session_state["analysis"] = analysis
+                    analysis = service.analyze_text(resume_text, consent_granted=True)
+                    store_analysis(analysis)
                     status.update(label="Analysis complete", state="complete")
             except ApplicationError as error:
                 logger.warning("Expected analysis failure: %s", type(error).__name__)
@@ -124,7 +126,7 @@ def render_upload_page(service: ResumeAnalysisService | None) -> None:
                 logger.exception("Unexpected analysis page failure")
                 st.error("We could not analyze this resume. Please try again later.")
 
-    analysis = st.session_state.get("analysis")
-    if isinstance(analysis, ResumeAnalysis):
+    analysis = get_analysis()
+    if analysis is not None:
         st.divider()
         _render_analysis(analysis)

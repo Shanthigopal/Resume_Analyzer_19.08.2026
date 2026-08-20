@@ -40,6 +40,10 @@ class OpenAIAnalysisClient(AIAnalysisPort):
             logger.exception("Unexpected OpenAI adapter failure")
             raise AIProviderError("The AI service could not analyze this resume.") from error
 
+        if not response.choices:
+            logger.error("OpenAI returned no choices")
+            raise AIContractError("The AI response did not contain an analysis.")
+
         parsed = response.choices[0].message.parsed
         if parsed is None:
             logger.error("OpenAI returned no parseable analysis")

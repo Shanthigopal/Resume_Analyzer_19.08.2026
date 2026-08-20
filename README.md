@@ -1,7 +1,9 @@
 # AI Resume Analyzer
 
-Production-oriented Streamlit application for evidence-based resume analysis
-using OpenAI GPT.
+Streamlit application for evidence-based resume analysis using OpenAI GPT.
+The current runtime supports consented pasted-text analysis; document upload,
+persistence, sharing, and background jobs remain extension points in the
+architecture.
 
 ## Features
 
@@ -24,6 +26,10 @@ Copy-Item .env.example .env
 Set `OPENAI_API_KEY` in `.env`. The application will start without a key, but
 analysis remains unavailable until the key is configured.
 
+Run commands from `Resume_Analyzer_19.08.2026`, or install the project with
+`pip install -e .`. Configuration discovery also supports a workspace-level
+`.env` when the project is nested in another directory.
+
 ## Run
 
 ```powershell
@@ -38,6 +44,8 @@ python -m compileall -q app.py src tests
 ```
 
 The application sends pasted resume text to the configured OpenAI provider
-only after the user submits the form and grants processing consent. Model
-responses are schema-validated and displayed as advisory career guidance, not
-as a hiring decision.
+only after the user submits the form and grants processing consent. Provider
+responses are schema-validated and evidence excerpts are checked against the
+submitted text. Model responses are displayed as advisory career guidance,
+not as a hiring decision. Never commit `.env` or expose an API key in logs,
+examples, screenshots, or issue reports.
